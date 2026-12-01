@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Privacy Policy — PhotoTool';
+const description =
+  'How PhotoTool handles your files and data. In short: your images are processed in your browser and are never uploaded to a server.';
+---
+
+<BaseLayout title={title} description={description}>
+  <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Privacy Policy</h1>
+  <p class="mt-3 text-sm text-[var(--muted)]">Last updated: 2026</p>
+
+  <section class="mt-8">
+    <h2 class="text-xl font-semibold">Your files stay on your device</h2>
+    <p class="mt-3 text-[var(--muted)]">
+      Every tool on this site — compression, format conversion and metadata removal — runs entirely
+      inside your web browser using WebAssembly. Your images are never transmitted to a server. There
+      is no upload endpoint, no storage bucket and no queue that ever receives your files. If you want
+      to be certain, load a page, then disconnect from the internet: the tools keep working.
+    </p>
+  </section>
+
+  <section class="mt-8">
+    <h2 class="text-xl font-semibold">What we collect</h2>
+    <p class="mt-3 text-[var(--muted)]">
+      We do not require an account and we do not ask for personal information. We may collect
+      aggregate, privacy-friendly usage statistics such as page views and general performance
+      metrics. These never include the contents of your files, their names, or any personal
+      identifiers.
+    </p>
+  </section>
+
+  <section class="mt-8">
+    <h2 class="text-xl font-semibold">Cookies and advertising</h2>
+    <p class="mt-3 text-[var(--muted)]">
+      The tools themselves do not use cookies. If advertising is shown on the site, third-party ad
+      providers may set their own cookies to serve and measure ads. You can control cookies through
+      your browser settings.
+    </p>
+  </section>
+
+  <section class="mt-8">
+    <h2 class="text-xl font-semibold">Changes</h2>
+    <p class="mt-3 text-[var(--muted)]">
+      If this policy changes, the updated version will appear on this page. Because the core promise
+      — your files are processed locally and never uploaded — is built into how the site works, it
+      will not change.
+    </p>
+  </section>
+
+  <p class="mt-8 text-sm">
+    <a href="/" class="no-underline hover:text-[var(--fg)]">← Back to the photo compressor</a>
+  </p>
+</BaseLayout>

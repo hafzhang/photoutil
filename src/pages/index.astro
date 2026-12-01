@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../components/Faq.astro';
+import Compressor from '../components/tools/Compressor';
+import { appSchema, faqSchema, howToSchema, type FaqItem } from '../lib/schema';
+
+const title = 'Photo Compressor — Compress Photos Online, Free & Private';
+const description =
+  'Compress JPG, PNG and WebP photos right in your browser. Batch compression, compression-level and size controls, before/after size comparison — and your files never leave your device.';
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Is it safe to compress my photos here?',
+    a: 'Yes. Compression runs entirely in your browser with WebAssembly, so your photos are never uploaded to a server. You can even turn off your internet connection after the page loads and it will still work.',
+  },
+  {
+    q: 'Does compressing reduce image quality?',
+    a: 'For JPG and WebP the Light / Normal / Strong / Extreme levels trade file size against detail: stronger levels give smaller files with more visible artifacts. Normal usually cuts file size dramatically with little visible difference. PNG compression here is lossless, so levels work by limiting the longest edge.',
+  },
+  {
+    q: 'What size should I compress my photos to?',
+    a: 'For the web, aim for 150-300 KB per photo and a longest edge of around 1920 px. Many photos straight from a phone or camera are several megabytes, which slows page loads.',
+  },
+  {
+    q: 'Can I compress many photos at once?',
+    a: 'Yes. Drop in as many files as you like, pick a compression level, and download them individually or all together as a single ZIP.',
+  },
+  {
+    q: 'Which formats are supported?',
+    a: 'You can compress JPG, PNG and WebP. JPG and WebP are lossy (smaller files), while PNG is compressed losslessly.',
+  },
+];
+
+const schemas = [
+  appSchema({ name: 'Photo Compressor', description, path: '/' }),
+  faqSchema(faqs),
+  howToSchema({
+    name: 'How to compress a photo',
+    description,
+    steps: [
+      { name: 'Add your photos', text: 'Drag your JPG, PNG or WebP files onto the drop area or click to select them.' },
+      { name: 'Choose your settings', text: 'Pick a compression level and, if you like, cap the longest edge or type an exact target size.' },
+      { name: 'Download the result', text: 'Compare the before and after size, then download one file or all of them as a ZIP.' },
+    ],
+  }),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <section class="mx-auto max-w-2xl text-center">
+    <span class="eyebrow">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9-4.1-1.3-7-4.7-7-9V6l7-3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+        <path d="M9 12l2 2 4-4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      Free · No sign-up · No upload
+    </span>
+    <h1 class="mt-6 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+      Compress photos <span class="text-[var(--brand)]">beautifully</span>
+    </h1>
+    <p class="mx-auto mt-5 max-w-xl text-base text-[var(--muted)]">
+      Shrink JPG, PNG and WebP files right in your browser. Pick a compression level and download
+      smaller images — without uploading anything to a server.
+    </p>
+
+    <ul class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-[var(--muted)]">
+      {
+        ['Works offline', 'Batch + ZIP', 'No watermarks', '100% private'].map((item) => (
+          <li class="inline-flex items-center gap-1.5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-[var(--brand)]">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <div class="mx-auto mt-10 max-w-4xl">
+    <Compressor client:load />
+  </div>
+
+  <section class="mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-3">
+    <div class="card p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9-4.1-1.3-7-4.7-7-9V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <h3 class="mt-3 text-base font-semibold text-[var(--fg)]">Completely private</h3>
+      <p class="mt-1 text-sm text-[var(--muted)]">
+        Images are compressed by WebAssembly codecs running in your browser. They are never sent to a
+        server, so nothing can leak.
+      </p>
+    </div>
+    <div class="card p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8" />
+          <rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8" />
+          <rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8" />
+          <rect x="13" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8" />
+        </svg>
+      </span>
+      <h3 class="mt-3 text-base font-semibold text-[var(--fg)]">Batch ready</h3>
+      <p class="mt-1 text-sm text-[var(--muted)]">
+        Drop in as many photos as you like, adjust them together, and download everything as a single
+        ZIP in one click.
+      </p>
+    </div>
+    <div class="card p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 8h10M4 8l3-3M4 8l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20 16H10m10 0l-3-3m3 3l-3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <h3 class="mt-3 text-base font-semibold text-[var(--fg)]">You control the result</h3>
+      <p class="mt-1 text-sm text-[var(--muted)]">
+        Choose from Light to Extreme — near-lossless down to the smallest file — and cap the longest
+        edge or set an exact target size.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto mt-12 max-w-4xl">
+    <h2 class="text-2xl font-bold">How to compress a photo</h2>
+    <ol class="mt-4 space-y-3">
+      <li class="flex gap-3">
+        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-semibold text-white">1</span>
+        <span><strong class="text-[var(--fg)]">Add your photos.</strong> <span class="text-[var(--muted)]">Drag files onto the box above or click to choose them. You can add many at once.</span></span>
+      </li>
+      <li class="flex gap-3">
+        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-semibold text-white">2</span>
+        <span><strong class="text-[var(--fg)]">Pick a compression level.</strong> <span class="text-[var(--muted)]">Light keeps the most detail, Extreme gives the smallest files. You can also set an exact target size.</span></span>
+      </li>
+      <li class="flex gap-3">
+        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-semibold text-white">3</span>
+        <span><strong class="text-[var(--fg)]">Download.</strong> <span class="text-[var(--muted)]">See exactly how much smaller each file got, then save them one by one or all as a ZIP.</span></span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="mx-auto mt-10 max-w-4xl">
+    <h2 class="text-2xl font-bold">Is it safe to upload photos to compress them?</h2>
+    <p class="mt-3 text-[var(--muted)]">
+      Usually, no — most “free” compressors upload your images to their servers, which means your
+      photos, and often their location data, leave your device. This tool takes a different approach:
+      it uses WebAssembly codecs that run inside your browser, so your images are compressed on your
+      own machine. Nothing is uploaded, nothing is stored, and there is no server to leak your files.
+    </p>
+  </section>
+
+  <section class="mx-auto mt-10 max-w-4xl">
+    <h2 class="text-2xl font-bold">What size should I compress to?</h2>
+    <p class="mt-3 text-[var(--muted)]">
+      It depends on where the image will be used. For websites and email, most photos look crisp at a
+      longest edge of 1600-1920 px and a file size between 100 and 300 KB. If you only need a small
+      preview or a thumbnail, cap the longest edge at 800 px and pick a stronger compression level.
+    </p>
+  </section>
+
+  <section class="mx-auto mt-10 max-w-4xl">
+    <h2 class="text-2xl font-bold">JPG vs PNG vs WebP</h2>
+    <p class="mt-3 text-[var(--muted)]">
+      JPG is the workhorse for photographs and compresses well, but it does not support transparency.
+      PNG is lossless and keeps sharp edges and transparency, which makes it ideal for graphics and
+      screenshots, at the cost of larger files. WebP beats both on size for most content and supports
+      transparency, which is why modern websites prefer it. Need to switch formats? Use the converters
+      for <a href="/png-to-webp" class="no-underline hover:text-[var(--fg)]">PNG to WebP</a>,
+      {' '}<a href="/jpg-to-webp" class="no-underline hover:text-[var(--fg)]">JPG to WebP</a> and
+      {' '}<a href="/webp-to-jpg" class="no-underline hover:text-[var(--fg)]">WebP to JPG</a>.
+    </p>
+  </section>
+
+  <Faq items={faqs} />
+
+  <section class="mx-auto mt-10 max-w-4xl text-sm text-[var(--muted)]">
+    <h2 class="text-2xl font-bold text-[var(--fg)]">More free image tools</h2>
+    <p class="mt-3">
+      Check what a photo reveals before you share it with the
+      {' '}<a href="/image-metadata-viewer" class="no-underline hover:text-[var(--fg)]">image metadata viewer</a>,
+      or strip EXIF and GPS data with the
+      {' '}<a href="/exif-viewer" class="no-underline hover:text-[var(--fg)]">EXIF viewer</a>.
+      Convert between formats with
+      {' '}<a href="/webp-to-jpg" class="no-underline hover:text-[var(--fg)]">WebP to JPG</a>,
+      {' '}<a href="/jpg-to-png" class="no-underline hover:text-[var(--fg)]">JPG to PNG</a>,
+      {' '}<a href="/png-to-jpg" class="no-underline hover:text-[var(--fg)]">PNG to JPG</a>,
+      {' '}<a href="/webp-to-png" class="no-underline hover:text-[var(--fg)]">WebP to PNG</a>,
+      {' '}<a href="/png-to-webp" class="no-underline hover:text-[var(--fg)]">PNG to WebP</a> and
+      {' '}<a href="/jpg-to-webp" class="no-underline hover:text-[var(--fg)]">JPG to WebP</a>.
+    </p>
+  </section>
+</BaseLayout>

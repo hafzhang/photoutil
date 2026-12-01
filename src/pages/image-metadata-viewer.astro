@@ -1,0 +1,55 @@
+---
+import MetadataPage from '../components/MetadataPage.astro';
+import type { FaqItem } from '../lib/schema';
+
+const faqs: FaqItem[] = [
+  {
+    q: 'What metadata is hidden inside an image?',
+    a: 'Photos often carry EXIF data such as the camera make and model, lens, shutter speed, ISO, the exact date and time, and — if location services were on — precise GPS coordinates. Many files also include XMP or IPTC tags with software details, and newer images can include C2PA provenance markers that reveal AI generation or editing history.',
+  },
+  {
+    q: 'Can an image reveal where I live?',
+    a: 'Yes. If GPS was enabled when the photo was taken, the file can contain coordinates accurate to within a few metres. Sharing such a photo publicly can expose your home, workplace or a child’s school. Removing metadata before posting prevents this.',
+  },
+  {
+    q: 'Does this viewer upload my image?',
+    a: 'No. Everything is parsed in your browser using JavaScript and WebAssembly. The file never touches a server, so there is no copy of your photo anywhere but your own device.',
+  },
+  {
+    q: 'How do I remove all metadata before sharing?',
+    a: 'Drop the image in, check what it contains, then click “Remove all metadata & download”. The tool strips EXIF, GPS, XMP and C2PA data while keeping the original image quality, and shows you that zero fields remain.',
+  },
+  {
+    q: 'Will removing metadata change how the photo looks?',
+    a: 'No. The pixels are untouched — only the hidden description blocks are removed, so the photo looks exactly the same.',
+  },
+];
+
+const title = 'Image Metadata Viewer — View & Remove EXIF, GPS and XMP Data';
+const description =
+  'Inspect the hidden metadata in any photo — camera details, timestamps, GPS location and C2PA provenance — then remove it all before you share. Runs entirely in your browser.';
+
+const sections = [
+  {
+    h2: 'Why metadata is a privacy problem',
+    body: 'A photo looks like a picture, but it is also a small database. Every time you press the shutter, your camera writes down where you were, which device you used and when the shot was taken. That data travels with the file when you upload it to social media, a marketplace or a forum. Attackers, scrapers and even casual viewers can read it. The safest habit is to check a photo before it goes anywhere, and strip the metadata when it is not needed.',
+  },
+  {
+    h2: 'What this viewer reads',
+    body: 'Drop a JPG, PNG or WebP file and the viewer shows the fields that matter: date taken, camera and lens, exposure settings, software, and any GPS coordinates or XMP and C2PA blocks. If location data is present it is flagged in red so you cannot miss it, and you can download a cleaned copy with a single click.',
+  },
+];
+
+const angle = 'Privacy angle: this page focuses on what a photo leaks about you, and how to stop it before you share.';
+---
+
+<MetadataPage
+  path="/image-metadata-viewer"
+  title={title}
+  description={description}
+  h1="Image Metadata Viewer"
+  intro="See every hidden detail inside your photo — camera, date, GPS location and AI provenance — then remove it all in one click."
+  angle={angle}
+  sections={sections}
+  faqs={faqs}
+/>

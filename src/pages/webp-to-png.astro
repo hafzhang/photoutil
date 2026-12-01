@@ -1,0 +1,38 @@
+---
+import ConverterPage from '../components/ConverterPage.astro';
+import type { FaqItem } from '../lib/schema';
+
+const faqs: FaqItem[] = [
+  { q: 'How do I convert WebP to PNG?', a: 'Drop your WebP files into the box above. They become PNG files in your browser and you can download them straight away.' },
+  { q: 'Does the conversion keep transparency?', a: 'Yes. PNG supports transparency, so any transparent areas in the WebP are preserved in the PNG result.' },
+  { q: 'Is the PNG lossless?', a: 'Yes — the PNG is compressed losslessly, so it keeps the pixels exactly as they are while remaining editable and re-savable without further quality loss.' },
+  { q: 'Why is the PNG bigger than the WebP?', a: 'WebP is more efficient and often lossy. A lossless PNG of the same image is normally larger, which is expected. Convert to PNG when you need an editable or universally supported file, not the smallest one.' },
+  { q: 'Can I convert many WebP files at once?', a: 'Yes. Add as many as you like and download them individually or as a single ZIP.' },
+];
+
+const title = 'WebP to PNG Converter — Convert WebP to PNG Online, Free';
+const description =
+  'Convert WebP to PNG in your browser with transparency preserved. Free, unlimited and private — no upload, no watermark, instant download.';
+---
+
+<ConverterPage
+  from="image/webp"
+  to="image/png"
+  fromLabel="WebP"
+  toLabel="PNG"
+  path="/webp-to-png"
+  title={title}
+  description={description}
+  intro="Turn WebP images into lossless PNG files, transparency and all. Converted locally in your browser, with nothing uploaded."
+  sections={[
+    {
+      h2: 'Why convert WebP to PNG',
+      body: 'PNG is the universal lossless format. It opens in every editor, keeps transparency, and survives repeated editing without degrading. When you need a WebP image in a tool that only speaks PNG, this conversion gives you a clean, faithful copy.',
+    },
+    {
+      h2: 'Transparency is preserved',
+      body: 'Unlike a conversion to JPG, moving to PNG keeps alpha transparency intact. Logos, product cut-outs and interface graphics with transparent backgrounds come through with their empty areas still empty.',
+    },
+  ]}
+  faqs={faqs}
+/>

@@ -1,0 +1,55 @@
+---
+import MetadataPage from '../components/MetadataPage.astro';
+import type { FaqItem } from '../lib/schema';
+
+const faqs: FaqItem[] = [
+  {
+    q: 'What is EXIF data?',
+    a: 'EXIF (Exchangeable Image File Format) is the standard block of shooting information a camera writes into a photo: shutter speed, aperture, ISO, focal length, the date and time, orientation, and often the camera and lens model.',
+  },
+  {
+    q: 'Why would a photographer want to read EXIF?',
+    a: 'EXIF tells you how a photo was made. Reviewing your own shots reveals which settings work in which situations, and reading someone else’s helps you reverse-engineer a look you like — the lens, the aperture, the exposure time are all there.',
+  },
+  {
+    q: 'Can I see the focal length and lens model?',
+    a: 'Yes, when the camera recorded them. The viewer lists focal length, lens model and lens info alongside the rest of the exposure settings.',
+  },
+  {
+    q: 'Does viewing EXIF change the file?',
+    a: 'Never. Reading is completely non-destructive. The file is only changed if you deliberately use the remove-metadata button to download a cleaned copy.',
+  },
+  {
+    q: 'Will the EXIF survive if I edit the photo elsewhere?',
+    a: 'It depends on the editor. Some keep EXIF, others strip it or replace it with their own software tag. That is why the “Software” field is a useful clue about a photo’s history.',
+  },
+];
+
+const title = 'EXIF Viewer — Online EXIF Data Viewer for JPG, PNG and WebP';
+const description =
+  'Free online EXIF viewer. Read the camera, lens, shutter speed, aperture and ISO behind any photo, plus GPS and XMP data — all in your browser, with nothing uploaded.';
+
+const sections = [
+  {
+    h2: 'Read the story behind a photo',
+    body: 'EXIF is the technical diary a camera keeps for every frame. Open an image here and you can see which body and lens were used, the shutter speed and aperture, the ISO, the focal length and when it was taken. For photographers this is how you learn from great shots and diagnose your own, without any guesswork.',
+  },
+  {
+    h2: 'Check exposure settings you can reuse',
+    body: 'By comparing the settings of photos you like, you can build a feel for how to shoot a portrait, a landscape or a low-light scene. The viewer lays the values out clearly, and if a photo was taken with a phone it will still show what it can — model, software, date and any location tag it carries.',
+  },
+];
+
+const angle = 'Photographer angle: this page is about reading the shooting parameters that explain how an image was made.';
+---
+
+<MetadataPage
+  path="/exif-viewer"
+  title={title}
+  description={description}
+  h1="EXIF Viewer"
+  intro="Inspect the camera, lens and exposure settings behind any photo — and clear the EXIF data when you would rather keep it private."
+  angle={angle}
+  sections={sections}
+  faqs={faqs}
+/>

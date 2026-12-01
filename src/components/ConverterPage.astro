@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from './Faq.astro';
+import Converter from './tools/Converter';
+import { appSchema, breadcrumbSchema, faqSchema, howToSchema, type FaqItem } from '../lib/schema';
+
+interface Props {
+  from: string;
+  to: string;
+  fromLabel: string;
+  toLabel: string;
+  path: string;
+  title: string;
+  description: string;
+  intro: string;
+  sections: { h2: string; body: string }[];
+  faqs: FaqItem[];
+}
+
+const { from, to, fromLabel, toLabel, path, title, description, intro, sections, faqs } = Astro.props;
+
+const steps = [
+  { name: `Upload your ${fromLabel}`, text: `Drag your ${fromLabel} files onto the drop area or click to pick them from your device.` },
+  { name: `Convert to ${toLabel}`, text: `The conversion runs in your browser using a WebAssembly codec, so the files never leave your device.` },
+  { name: `Download the ${toLabel}`, text: `Check the size and dimensions, then download each file or grab them all in a single ZIP.` },
+];
+
+const schemas = [
+  appSchema({ name: title, description, path }),
+  faqSchema(faqs),
+  howToSchema({ name: `How to convert ${fromLabel} to ${toLabel}`, description, steps }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: `${fromLabel} to ${toLabel}`, path },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <div class="mx-auto max-w-4xl">
+    <nav class="text-sm text-[var(--muted)]" aria-label="Breadcrumb">
+      <a href="/" class="text-[var(--muted)] no-underline hover:text-[var(--brand)]">Home</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-[var(--fg)]">{fromLabel} to {toLabel}</span>
+    </nav>
+
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{fromLabel} to {toLabel}</h1>
+    <p class="mt-3 max-w-3xl text-[var(--muted)]">{intro}</p>
+
+    <div class="mt-6">
+      <Converter from={from} to={to} client:visible />
+    </div>
+
+    <section class="card mt-10 p-5 sm:p-6">
+      <h2 class="text-xl font-bold">How to convert {fromLabel} to {toLabel}</h2>
+      <ol class="mt-5 space-y-4">
+        {steps.map((step, index) => (
+          <li class="flex gap-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-sm font-bold text-[var(--brand-dark)]">
+              {index + 1}
+            </span>
+            <span class="pt-0.5"><strong class="text-[var(--fg)]">{step.name}.</strong> <span class="text-[var(--muted)]">{step.text}</span></span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {sections.map((section) => (
+      <section class="mt-10">
+        <h2 class="text-2xl font-bold">{section.h2}</h2>
+        <p class="mt-3 text-[var(--muted)]">{section.body}</p>
+      </section>
+    ))}
+
+    <Faq items={faqs} />
+
+    <section class="mt-10 text-sm text-[var(--muted)]">
+      <p>
+        Looking for something else? Try the <a href="/" class="no-underline hover:text-[var(--fg)]">photo compressor</a>
+        {' '}or the <a href="/image-metadata-viewer" class="no-underline hover:text-[var(--fg)]">image metadata viewer</a>.
+        More conversions: <a href="/webp-to-jpg" class="no-underline hover:text-[var(--fg)]">WebP to JPG</a>,
+        {' '}<a href="/jpg-to-png" class="no-underline hover:text-[var(--fg)]">JPG to PNG</a>,
+        {' '}<a href="/png-to-jpg" class="no-underline hover:text-[var(--fg)]">PNG to JPG</a>,
+        {' '}<a href="/webp-to-png" class="no-underline hover:text-[var(--fg)]">WebP to PNG</a>,
+        {' '}<a href="/png-to-webp" class="no-underline hover:text-[var(--fg)]">PNG to WebP</a>,
+        {' '}<a href="/jpg-to-webp" class="no-underline hover:text-[var(--fg)]">JPG to WebP</a>.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

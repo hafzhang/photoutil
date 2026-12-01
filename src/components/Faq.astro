@@ -1,0 +1,31 @@
+---
+import type { FaqItem } from '../lib/schema';
+
+interface Props {
+  items: FaqItem[];
+  title?: string;
+}
+
+const { items, title = 'Frequently asked questions' } = Astro.props;
+---
+
+<section class="mx-auto mt-12 max-w-4xl">
+  <h2 class="text-2xl font-bold text-[var(--fg)]">{title}</h2>
+  <div class="mt-5 space-y-3">
+    {
+      items.map((item) => (
+        <details class="card group overflow-hidden transition-shadow hover:shadow-[var(--shadow-md)]">
+          <summary class="flex items-center justify-between gap-4 px-4 py-3.5 font-semibold text-[var(--fg)] transition-colors hover:bg-[var(--surface-2)] [&::-webkit-details-marker]:hidden">
+            <span>{item.q}</span>
+            <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--brand-soft)] text-[var(--brand)] transition-transform duration-200 group-open:rotate-180">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </summary>
+          <p class="px-4 pb-4 text-sm leading-relaxed text-[var(--muted)]">{item.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

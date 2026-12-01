@@ -1,0 +1,38 @@
+---
+import ConverterPage from '../components/ConverterPage.astro';
+import type { FaqItem } from '../lib/schema';
+
+const faqs: FaqItem[] = [
+  { q: 'How do I convert PNG to JPG?', a: 'Drop your PNG files into the box above. They convert to JPG in your browser and are ready to download immediately.' },
+  { q: 'What happens to transparency?', a: 'JPG does not support transparency, so any transparent areas become a solid colour — usually white or black. If you need to keep transparency, use WebP instead of JPG.' },
+  { q: 'Why convert PNG to JPG?', a: 'Mainly file size. JPG compresses photos and screenshots far more aggressively than PNG, so a conversion can shrink an image dramatically for the web, email or a marketplace listing.' },
+  { q: 'Will the JPG look the same?', a: 'At None or Light the difference is very hard to see. Photos especially convert beautifully; images with fine text or sharp lines may show slight softening at stronger levels.' },
+  { q: 'Is there a file limit?', a: 'No. Convert as many PNGs as you like — everything is processed on your own device.' },
+];
+
+const title = 'PNG to JPG Converter — Convert PNG to JPG Online, Free';
+const description =
+  'Convert PNG images to JPG in your browser to shrink file size. Free, private and unlimited — no upload, no watermark, instant download.';
+---
+
+<ConverterPage
+  from="image/png"
+  to="image/jpeg"
+  fromLabel="PNG"
+  toLabel="JPG"
+  path="/png-to-jpg"
+  title={title}
+  description={description}
+  intro="Shrink bulky PNG files by converting them to JPG. Choose a compression level, convert in your browser, and download smaller images in seconds."
+  sections={[
+    {
+      h2: 'Why PNG files get so large',
+      body: 'PNG is lossless, which is why it preserves sharp edges and transparency so well — and why a single screenshot can run to several megabytes. For photos and web use, that extra data is usually wasted. JPG throws away detail your eye will not notice and produces a much smaller file.',
+    },
+    {
+      h2: 'Choosing a quality level',
+      body: 'Use None or Light for photos and screenshots you may zoom into; Strong and Extreme suit images that only need to look good at a glance. Watch the size readout as you switch levels: you can often cut a PNG to a fraction of its size with no visible change.',
+    },
+  ]}
+  faqs={faqs}
+/>

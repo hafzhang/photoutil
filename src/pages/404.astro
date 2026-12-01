@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Page not found — PhotoTool';
+const description = 'The page you were looking for could not be found. Browse the free image tools instead.';
+---
+
+<BaseLayout title={title} description={description}>
+  <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Page not found</h1>
+  <p class="mt-3 text-[var(--muted)]">
+    That page does not exist. Try one of the free tools below — they all run in your browser and
+    never upload your files.
+  </p>
+  <ul class="mt-6 space-y-2">
+    <li><a href="/" class="no-underline hover:text-[var(--fg)]">Photo Compressor</a></li>
+    <li><a href="/image-metadata-viewer" class="no-underline hover:text-[var(--fg)]">Image Metadata Viewer</a></li>
+    <li><a href="/photo-metadata-viewer" class="no-underline hover:text-[var(--fg)]">Photo Metadata Viewer</a></li>
+    <li><a href="/exif-viewer" class="no-underline hover:text-[var(--fg)]">EXIF Viewer</a></li>
+    <li><a href="/webp-to-jpg" class="no-underline hover:text-[var(--fg)]">WebP to JPG</a></li>
+    <li><a href="/jpg-to-png" class="no-underline hover:text-[var(--fg)]">JPG to PNG</a></li>
+    <li><a href="/png-to-jpg" class="no-underline hover:text-[var(--fg)]">PNG to JPG</a></li>
+    <li><a href="/webp-to-png" class="no-underline hover:text-[var(--fg)]">WebP to PNG</a></li>
+    <li><a href="/png-to-webp" class="no-underline hover:text-[var(--fg)]">PNG to WebP</a></li>
+    <li><a href="/jpg-to-webp" class="no-underline hover:text-[var(--fg)]">JPG to WebP</a></li>
+  </ul>
+</BaseLayout>

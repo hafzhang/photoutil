@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import UiStructure from '../components/ui-structure/UiStructure';
+
+const title = 'UI 结构图 — PhotoTool';
+const description =
+  'PhotoTool 的界面结构图：控件库（shadcn/ui 风格）与各页面从上到下的区块层级、所用控件对照。';
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <div class="mx-auto max-w-5xl">
+    <nav class="text-sm text-[var(--muted)]" aria-label="Breadcrumb">
+      <a href="/" class="text-[var(--muted)] no-underline hover:text-[var(--brand)]">Home</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-[var(--fg)]">UI 结构图</span>
+    </nav>
+
+    <header class="mt-4">
+      <span class="eyebrow">内部页面 · 不参与索引</span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">UI 结构图</h1>
+      <p class="mt-3 max-w-2xl text-[var(--muted)]">
+        以 shadcn/ui 风格控件库为基础，逐页拆解整站 UI：每个页面从上到下的区块层级、
+        每个区块用到的具体控件，以及控件本身的形态。点击标签页切换页面，点击区块查看说明。
+      </p>
+    </header>
+
+    <div class="mt-8">
+      <UiStructure client:load />
+    </div>
+  </div>
+</BaseLayout>

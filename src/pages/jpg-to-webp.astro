@@ -1,0 +1,38 @@
+---
+import ConverterPage from '../components/ConverterPage.astro';
+import type { FaqItem } from '../lib/schema';
+
+const faqs: FaqItem[] = [
+  { q: 'How do I convert JPG to WebP?', a: 'Drop your JPG files into the box above. They are converted to WebP in your browser and ready to download immediately.' },
+  { q: 'Why convert JPG to WebP?', a: 'WebP usually produces a smaller file than JPG at the same visual quality, which speeds up websites and saves storage. It is the format modern browsers prefer.' },
+  { q: 'Does converting reduce quality?', a: 'Both formats are lossy. Pick None or Light and the WebP will look the same as the JPG while usually taking up less space.' },
+  { q: 'Does WebP support transparency?', a: 'Yes. Although JPG files have no transparency, WebP does, so if you convert a transparent source later you will keep that alpha channel.' },
+  { q: 'Is there a limit on how many files I can convert?', a: 'No. Convert as many as you like — the work happens on your own device, not on a server.' },
+];
+
+const title = 'JPG to WebP Converter — Convert JPG to WebP Online, Free';
+const description =
+  'Convert JPG photos to WebP in your browser for smaller files and faster pages. Free, unlimited and private — no upload, no watermark.';
+---
+
+<ConverterPage
+  from="image/jpeg"
+  to="image/webp"
+  fromLabel="JPG"
+  toLabel="WebP"
+  path="/jpg-to-webp"
+  title={title}
+  description={description}
+  intro="Convert JPG to WebP to cut file size for the web. Pick a compression level, convert locally in your browser, and download smaller images instantly."
+  sections={[
+    {
+      h2: 'Why modern sites use WebP',
+      body: 'WebP was designed by Google to beat JPG on file size without a visible drop in quality. Smaller images load faster, improve Core Web Vitals and reduce bandwidth — which is why most large websites now serve WebP and fall back to JPG only for very old browsers.',
+    },
+    {
+      h2: 'Getting the best result',
+      body: 'Start with Normal. Compare the size readout with the JPG you started from; you will often see a significant reduction. If a particular image looks soft, switch to Light or None and convert again.',
+    },
+  ]}
+  faqs={faqs}
+/>

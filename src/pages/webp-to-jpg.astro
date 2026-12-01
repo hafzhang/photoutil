@@ -1,0 +1,38 @@
+---
+import ConverterPage from '../components/ConverterPage.astro';
+import type { FaqItem } from '../lib/schema';
+
+const faqs: FaqItem[] = [
+  { q: 'How do I convert WebP to JPG?', a: 'Drop your WebP files into the box above. The conversion happens instantly in your browser and you can download each JPG, or all of them as a ZIP.' },
+  { q: 'Is converting WebP to JPG free?', a: 'Yes, it is completely free with no sign-up, no watermark and no limit on how many files you convert.' },
+  { q: 'Does the conversion lose quality?', a: 'JPG is a lossy format, so a small amount of detail is discarded. Pick None or Light to keep the result visually identical to the WebP original.' },
+  { q: 'Why convert WebP to JPG at all?', a: 'JPG is accepted everywhere — older software, email clients, print shops and some website builders do not open WebP. Converting makes the image usable in those places.' },
+  { q: 'Are my files uploaded to a server?', a: 'No. The converter uses a WebAssembly codec that runs inside your browser, so your images never leave your device.' },
+];
+
+const title = 'WebP to JPG Converter — Convert WebP to JPG Online, Free';
+const description =
+  'Convert WebP images to JPG in your browser. Free, fast, no watermark and no upload — your files are processed locally and ready to download in seconds.';
+---
+
+<ConverterPage
+  from="image/webp"
+  to="image/jpeg"
+  fromLabel="WebP"
+  toLabel="JPG"
+  path="/webp-to-jpg"
+  title={title}
+  description={description}
+  intro="Turn WebP files into widely supported JPGs. Everything runs in your browser, so your images are never uploaded and you can batch as many as you like."
+  sections={[
+    {
+      h2: 'Why WebP files are hard to open',
+      body: 'WebP is a modern format that browsers love because it produces smaller files, which is why so many sites save images in it. The downside is everything else. Desktop photo editors, presentation tools, printers and plenty of apps still do not recognise WebP, so a downloaded image can simply refuse to open. Converting to JPG solves that instantly.',
+    },
+    {
+      h2: 'About JPG quality',
+      body: 'JPG is a lossy format, meaning it saves space by discarding a little detail. At None or Light that loss is invisible to the eye, and a converted JPG will look the same as the WebP you started with. If you need transparency or perfect fidelity instead, convert to PNG.',
+    },
+  ]}
+  faqs={faqs}
+/>

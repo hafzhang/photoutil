@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from './Faq.astro';
+import MetadataViewer from './tools/MetadataViewer';
+import { appSchema, breadcrumbSchema, faqSchema, howToSchema, type FaqItem } from '../lib/schema';
+
+interface Props {
+  path: string;
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  /** 这一页的切入角度，用于在 H1 下做一句差异化说明 */
+  angle: string;
+  sections: { h2: string; body: string }[];
+  faqs: FaqItem[];
+}
+
+const { path, title, description, h1, intro, angle, sections, faqs } = Astro.props;
+
+const steps = [
+  { name: 'Drop your photo', text: 'Drag a JPG, PNG or WebP file onto the viewer or choose one from your device.' },
+  { name: 'Read the metadata', text: 'The tool extracts EXIF, GPS, XMP and C2PA fields instantly, entirely in your browser.' },
+  { name: 'Remove it if you want', text: 'Strip every metadata field and download a clean copy that leaks no location or device details.' },
+];
+
+const schemas = [
+  appSchema({ name: h1, description, path }),
+  faqSchema(faqs),
+  howToSchema({ name: `How to view and remove photo metadata`, description, steps }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: h1, path },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <div class="mx-auto max-w-4xl">
+    <nav class="text-sm text-[var(--muted)]" aria-label="Breadcrumb">
+      <a href="/" class="text-[var(--muted)] no-underline hover:text-[var(--brand)]">Home</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-[var(--fg)]">{h1}</span>
+    </nav>
+
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{h1}</h1>
+    <p class="mt-3 max-w-3xl text-[var(--muted)]">{intro}</p>
+    <p class="mt-2 max-w-3xl text-sm text-[var(--muted)]">{angle}</p>
+
+    <div class="mt-6">
+      <MetadataViewer client:visible />
+    </div>
+
+    <section class="card mt-10 p-5 sm:p-6">
+      <h2 class="text-xl font-bold">How to view and remove photo metadata</h2>
+      <ol class="mt-5 space-y-4">
+        {steps.map((step, index) => (
+          <li class="flex gap-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-sm font-bold text-[var(--brand-dark)]">
+              {index + 1}
+            </span>
+            <span class="pt-0.5"><strong class="text-[var(--fg)]">{step.name}.</strong> <span class="text-[var(--muted)]">{step.text}</span></span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {sections.map((section) => (
+      <section class="mt-10">
+        <h2 class="text-2xl font-bold">{section.h2}</h2>
+        <p class="mt-3 text-[var(--muted)]">{section.body}</p>
+      </section>
+    ))}
+
+    <Faq items={faqs} />
+
+    <section class="mt-10 text-sm text-[var(--muted)]">
+      <p>
+        Related: <a href="/image-metadata-viewer" class="no-underline hover:text-[var(--fg)]">image metadata viewer</a>,
+        {' '}<a href="/photo-metadata-viewer" class="no-underline hover:text-[var(--fg)]">photo metadata viewer</a>,
+        {' '}<a href="/exif-viewer" class="no-underline hover:text-[var(--fg)]">EXIF viewer</a>.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

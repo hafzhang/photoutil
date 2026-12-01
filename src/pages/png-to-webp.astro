@@ -1,0 +1,38 @@
+---
+import ConverterPage from '../components/ConverterPage.astro';
+import type { FaqItem } from '../lib/schema';
+
+const faqs: FaqItem[] = [
+  { q: 'How do I convert PNG to WebP?', a: 'Drop your PNG files into the box above. They are converted to WebP in your browser, ready to download in seconds.' },
+  { q: 'Why convert PNG to WebP?', a: 'WebP produces noticeably smaller files than PNG at the same visual quality, which makes pages load faster and saves bandwidth. It also supports transparency, unlike JPG.' },
+  { q: 'Does WebP keep transparency?', a: 'Yes. WebP supports an alpha channel, so transparent areas of your PNG are preserved.' },
+  { q: 'Will my images still work everywhere?', a: 'All current versions of Chrome, Edge, Firefox, Safari and Android browsers support WebP. Only very old software may not open it.' },
+  { q: 'Can I choose the quality?', a: 'Yes. Pick a compression level: None converts at full quality, Normal is a good default for web images, and Strong or Extreme trade more detail for noticeably smaller files.' },
+];
+
+const title = 'PNG to WebP Converter — Convert PNG to WebP Online, Free';
+const description =
+  'Convert PNG to WebP in your browser to cut file size while keeping transparency. Free, private and unlimited — no upload, no watermark.';
+---
+
+<ConverterPage
+  from="image/png"
+  to="image/webp"
+  fromLabel="PNG"
+  toLabel="WebP"
+  path="/png-to-webp"
+  title={title}
+  description={description}
+  intro="Make your images smaller by converting PNG to WebP. Transparency is kept, quality is under your control, and everything happens in your browser."
+  sections={[
+    {
+      h2: 'Why WebP is smaller than PNG',
+      body: 'WebP combines modern compression with an alpha channel, so it can do everything PNG does while producing files that are often 30% smaller or more. For websites and apps that means faster loading with no visible difference to the viewer.',
+    },
+    {
+      h2: 'Balancing size and quality',
+      body: 'Pick the level that fits the job. Photos tolerate stronger compression well, while graphics with flat colour and text usually look best at None or Light. The size readout updates as you go, so you can see exactly what you are saving.',
+    },
+  ]}
+  faqs={faqs}
+/>

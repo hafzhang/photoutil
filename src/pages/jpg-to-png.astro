@@ -1,0 +1,38 @@
+---
+import ConverterPage from '../components/ConverterPage.astro';
+import type { FaqItem } from '../lib/schema';
+
+const faqs: FaqItem[] = [
+  { q: 'How do I convert JPG to PNG?', a: 'Drag your JPG files into the box above. They are converted to PNG in your browser and ready to download right away.' },
+  { q: 'Does converting JPG to PNG improve quality?', a: 'No. PNG is lossless, but it cannot restore detail the JPG already discarded. The value of converting is the PNG features — lossless re-saving and transparency support — not a sharper image.' },
+  { q: 'Why is the PNG file larger than the JPG?', a: 'PNG is lossless, so it keeps more data. That is normal and expected. If file size matters more than fidelity, keep the JPG or convert to WebP.' },
+  { q: 'Can I convert several JPGs at once?', a: 'Yes. Add as many as you want and download them individually or together as a single ZIP.' },
+  { q: 'Is this JPG to PNG converter free?', a: 'Yes — free, unlimited, no sign-up and no watermark.' },
+];
+
+const title = 'JPG to PNG Converter — Convert JPG to PNG Online, Free';
+const description =
+  'Convert JPG photos to PNG in your browser. Free, unlimited and private — no upload, no watermark, download your PNG files instantly.';
+---
+
+<ConverterPage
+  from="image/jpeg"
+  to="image/png"
+  fromLabel="JPG"
+  toLabel="PNG"
+  path="/jpg-to-png"
+  title={title}
+  description={description}
+  intro="Convert JPGs into lossless PNG files without uploading a thing. Add one image or a whole folder and download the results as PNG."
+  sections={[
+    {
+      h2: 'When to convert JPG to PNG',
+      body: 'PNG is a lossless format, which makes it the right choice when an image will be edited and saved again and again, or when you need a clean, artifact-free base for screenshots and graphics. Because PNG supports transparency, it is also what you want if you plan to cut out a background later.',
+    },
+    {
+      h2: 'What conversion cannot do',
+      body: 'Converting does not magically add detail. If a JPG is already compressed, the PNG copy will contain the same pixels — just stored losslessly and, usually, in a larger file. Think of it as giving yourself a cleaner format to work with, not a sharper image.',
+    },
+  ]}
+  faqs={faqs}
+/>
