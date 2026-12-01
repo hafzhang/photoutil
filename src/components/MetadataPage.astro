@@ -10,13 +10,13 @@ interface Props {
   description: string;
   h1: string;
   intro: string;
-  /** 这一页的切入角度，用于在 H1 下做一句差异化说明 */
-  angle: string;
   sections: { h2: string; body: string }[];
   faqs: FaqItem[];
+  /** 是否渲染通用的「查看并删除元数据」How-to（主页面用；EXIF 页该意图交给主页面） */
+  showHowTo?: boolean;
 }
 
-const { path, title, description, h1, intro, angle, sections, faqs } = Astro.props;
+const { path, title, description, h1, intro, sections, faqs, showHowTo = true } = Astro.props;
 
 const steps = [
   { name: 'Drop your photo', text: 'Drag a JPG, PNG or WebP file onto the viewer or choose one from your device.' },
@@ -27,7 +27,7 @@ const steps = [
 const schemas = [
   appSchema({ name: h1, description, path }),
   faqSchema(faqs),
-  howToSchema({ name: `How to view and remove photo metadata`, description, steps }),
+  ...(showHowTo ? [howToSchema({ name: `How to view and remove photo metadata`, description, steps })] : []),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: h1, path },
@@ -45,12 +45,12 @@ const schemas = [
 
     <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{h1}</h1>
     <p class="mt-3 max-w-3xl text-[var(--muted)]">{intro}</p>
-    <p class="mt-2 max-w-3xl text-sm text-[var(--muted)]">{angle}</p>
 
     <div class="mt-6">
       <MetadataViewer client:visible />
     </div>
 
+    {showHowTo && (
     <section class="card mt-10 p-5 sm:p-6">
       <h2 class="text-xl font-bold">How to view and remove photo metadata</h2>
       <ol class="mt-5 space-y-4">
@@ -64,6 +64,7 @@ const schemas = [
         ))}
       </ol>
     </section>
+    )}
 
     {sections.map((section) => (
       <section class="mt-10">
@@ -76,9 +77,8 @@ const schemas = [
 
     <section class="mt-10 text-sm text-[var(--muted)]">
       <p>
-        Related: <a href="/image-metadata-viewer" class="no-underline hover:text-[var(--fg)]">image metadata viewer</a>,
-        {' '}<a href="/photo-metadata-viewer" class="no-underline hover:text-[var(--fg)]">photo metadata viewer</a>,
-        {' '}<a href="/exif-viewer" class="no-underline hover:text-[var(--fg)]">EXIF viewer</a>.
+        Related: <a href="/image-metadata-viewer" class="no-underline hover:text-[var(--fg)]">image metadata viewer</a>
+        {' '}and <a href="/exif-viewer" class="no-underline hover:text-[var(--fg)]">EXIF viewer</a>.
       </p>
     </section>
   </div>

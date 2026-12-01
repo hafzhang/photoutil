@@ -1,5 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/photo-metadata-viewer",
+      "destination": "/image-metadata-viewer",
+      "statusCode": 301
+    },
+    {
+      "source": "/photo-metadata-viewer/:path*",
+      "destination": "/image-metadata-viewer",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)\\.wasm",

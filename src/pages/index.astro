@@ -6,7 +6,7 @@ import { appSchema, faqSchema, howToSchema, type FaqItem } from '../lib/schema';
 
 const title = 'Photo Compressor — Compress Photos Online, Free & Private';
 const description =
-  'Compress JPG, PNG and WebP photos right in your browser. Batch compression, compression-level and size controls, before/after size comparison — and your files never leave your device.';
+  'Free Photo Compressor that shrinks JPG, PNG and WebP in your browser — batch compression, exact target sizes, no uploads.';
 
 const faqs: FaqItem[] = [
   {
@@ -55,12 +55,12 @@ const schemas = [
       </svg>
       Free · No sign-up · No upload
     </span>
-    <h1 class="mt-6 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-      Compress photos <span class="text-[var(--brand)]">beautifully</span>
+    <h1 class="mt-6 text-[2.4rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
+      Compress Photos in Your Browser — <span class="text-[var(--brand)]">Free Photo Compressor</span>
     </h1>
     <p class="mx-auto mt-5 max-w-xl text-base text-[var(--muted)]">
-      Shrink JPG, PNG and WebP files right in your browser. Pick a compression level and download
-      smaller images — without uploading anything to a server.
+      Photo Compressor is a free tool that shrinks JPG, PNG and WebP images in your browser — pick a
+      compression level, compare before and after, and download files that never left your device.
     </p>
 
     <ul class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-[var(--muted)]">
@@ -143,12 +143,98 @@ const schemas = [
   </section>
 
   <section class="mx-auto mt-10 max-w-4xl">
+    <h2 class="text-2xl font-bold">Compress many photos at once — and download a ZIP</h2>
+    <p class="mt-3 text-[var(--muted)]">
+      Drop a whole folder of photos onto the tool and every file lands in one list. Pick a
+      compression level once and each image is re-processed with the same settings, so a batch of
+      holiday shots or product photos stays consistent. Each row shows the original size, the new
+      size and the exact pixel dimensions, which tells you immediately which photos had the most to
+      gain. When you are happy with the results, download them one by one — or press
+      <strong class="text-[var(--fg)]">Download all</strong> and the tool packs everything into a
+      single ZIP on your own machine. There is no file-count limit and no server-side queue, because
+      no file ever makes the trip to a server.
+    </p>
+  </section>
+
+  <section class="mx-auto mt-10 max-w-4xl">
+    <h2 class="text-2xl font-bold">What each compression level actually does</h2>
+    <p class="mt-3 text-[var(--muted)]">
+      A level does two things at once: it sets the encoder quality and caps the longest edge of the
+      image. Light keeps almost every pixel and only trims the quality, while Extreme drops both
+      resolution and detail, which is why it produces the smallest files. <strong class="text-[var(--fg)]">None</strong>
+      is different — it does not compress at all, it just re-writes the file at full quality, so use
+      it when you only want to change the format.
+    </p>
+    <div class="mt-5 overflow-x-auto">
+      <table class="w-full border-collapse text-left text-sm">
+        <thead>
+          <tr class="border-b border-[var(--line)] text-[var(--fg)]">
+            <th class="py-2 pr-4 font-semibold">Level</th>
+            <th class="py-2 pr-4 font-semibold">Quality</th>
+            <th class="py-2 pr-4 font-semibold">Longest edge</th>
+            <th class="py-2 pr-4 font-semibold">Output size</th>
+            <th class="py-2 font-semibold">Smaller</th>
+          </tr>
+        </thead>
+        <tbody class="text-[var(--muted)]">
+          <tr class="border-b border-[var(--line)]">
+            <td class="py-2 pr-4 font-medium text-[var(--fg)]">Light</td>
+            <td class="py-2 pr-4">85</td>
+            <td class="py-2 pr-4">2560 px</td>
+            <td class="py-2 pr-4">895 KB · 2560 × 1707</td>
+            <td class="py-2">56%</td>
+          </tr>
+          <tr class="border-b border-[var(--line)]">
+            <td class="py-2 pr-4 font-medium text-[var(--fg)]">Normal</td>
+            <td class="py-2 pr-4">72</td>
+            <td class="py-2 pr-4">1920 px</td>
+            <td class="py-2 pr-4">225 KB · 1920 × 1280</td>
+            <td class="py-2">89%</td>
+          </tr>
+          <tr class="border-b border-[var(--line)]">
+            <td class="py-2 pr-4 font-medium text-[var(--fg)]">Strong</td>
+            <td class="py-2 pr-4">55</td>
+            <td class="py-2 pr-4">1440 px</td>
+            <td class="py-2 pr-4">68 KB · 1440 × 960</td>
+            <td class="py-2">97%</td>
+          </tr>
+          <tr>
+            <td class="py-2 pr-4 font-medium text-[var(--fg)]">Extreme</td>
+            <td class="py-2 pr-4">35</td>
+            <td class="py-2 pr-4">1080 px</td>
+            <td class="py-2 pr-4">22 KB · 1080 × 720</td>
+            <td class="py-2">99%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-sm text-[var(--muted)]">
+      Measured in the browser on a 3000 × 2000 test image (2.0 MB, busy gradients and fine detail).
+      Your own results will differ: a smooth sky or a studio portrait shrinks more than a textured
+      landscape, and a photo that was already heavily compressed shrinks less.
+    </p>
+  </section>
+
+  <section class="mx-auto mt-10 max-w-4xl">
     <h2 class="text-2xl font-bold">Is it safe to upload photos to compress them?</h2>
     <p class="mt-3 text-[var(--muted)]">
       Usually, no — most “free” compressors upload your images to their servers, which means your
       photos, and often their location data, leave your device. This tool takes a different approach:
       it uses WebAssembly codecs that run inside your browser, so your images are compressed on your
       own machine. Nothing is uploaded, nothing is stored, and there is no server to leak your files.
+    </p>
+  </section>
+
+  <section class="mx-auto mt-10 max-w-4xl">
+    <h2 class="text-2xl font-bold">How local compression actually works</h2>
+    <p class="mt-3 text-[var(--muted)]">
+      The compressor is a WebAssembly build of mature open-source encoders — mozjpeg for JPG,
+      libwebp for WebP and oxipng for PNG — running inside Web Workers on your own CPU. When you
+      choose files, the browser reads them from disk, hands the bytes to those workers, and writes
+      the compressed result straight into a download. No request carrying your image is ever made.
+      You can load this page, switch off Wi-Fi and compress a photo successfully — that is the
+      simplest proof that nothing leaves the machine. A typical “free online compressor” uploads the
+      file, keeps a copy on a server and returns a link; here there is no server to keep anything.
     </p>
   </section>
 
@@ -162,13 +248,24 @@ const schemas = [
   </section>
 
   <section class="mx-auto mt-10 max-w-4xl">
-    <h2 class="text-2xl font-bold">JPG vs PNG vs WebP</h2>
+    <h2 class="text-2xl font-bold">When to use JPG, PNG or WebP</h2>
     <p class="mt-3 text-[var(--muted)]">
-      JPG is the workhorse for photographs and compresses well, but it does not support transparency.
-      PNG is lossless and keeps sharp edges and transparency, which makes it ideal for graphics and
-      screenshots, at the cost of larger files. WebP beats both on size for most content and supports
-      transparency, which is why modern websites prefer it. Need to switch formats? Use the converters
-      for <a href="/png-to-webp" class="no-underline hover:text-[var(--fg)]">PNG to WebP</a>,
+      Choose the format by what the image is, not by habit. <strong class="text-[var(--fg)]">JPG</strong>
+      is the right default for photographs — portraits, landscapes, product shots, anything with
+      smooth tonal gradients — because its lossy compression is tuned for that content.
+      <strong class="text-[var(--fg)]">PNG</strong> wins whenever you need transparency or perfectly
+      sharp edges: logos, icons, screenshots, charts, text on a flat background and UI mockups.
+      <strong class="text-[var(--fg)]">WebP</strong> is the best choice for websites: it produces
+      smaller files than both at the same visual quality, supports transparency, and every current
+      browser can display it.
+    </p>
+    <p class="mt-3 text-[var(--muted)]">
+      Two practical rules. If a photo only needs to look good on screen, compress it as JPG or send
+      it through WebP — either way you save far more than you would by keeping it as PNG. If the
+      source was a screenshot and you convert it to JPG, expect slight softening around text, so
+      keep it as PNG or use WebP when size matters more than absolute sharpness. Need to switch
+      formats? Use the converters for
+      <a href="/png-to-webp" class="no-underline hover:text-[var(--fg)]">PNG to WebP</a>,
       {' '}<a href="/jpg-to-webp" class="no-underline hover:text-[var(--fg)]">JPG to WebP</a> and
       {' '}<a href="/webp-to-jpg" class="no-underline hover:text-[var(--fg)]">WebP to JPG</a>.
     </p>
