@@ -3,7 +3,7 @@ export interface FaqItem {
   a: string;
 }
 
-const SITE = 'https://photoutil.com';
+const SITE = 'https://www.photoutil.com';
 
 export function faqSchema(items: FaqItem[]) {
   return {

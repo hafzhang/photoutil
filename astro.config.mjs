@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 // 纯前端静态站点：所有图片处理都在浏览器内完成，无后端、无 API。
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://photoutil.com',
+  site: 'https://www.photoutil.com',
   output: 'static',
   integrations: [
     react(),
